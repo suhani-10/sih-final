@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Writer Internship - Ministry of Information</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B35',
+                        secondary: '#1a1a1a'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center space-x-2 text-primary hover:text-primary/80">
+                <i class="fas fa-arrow-left"></i>
+                <span class="font-medium">Back to Internships</span>
+            </a>
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-gradient-to-r from-primary to-orange-400 rounded-full flex items-center justify-center">
+                    <i class="fas fa-graduation-cap text-white text-sm"></i>
+                </div>
+                <span class="font-bold text-gray-800">PM Internship</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Content Writer Internship</h1>
+            <p class="text-xl text-gray-600 mb-6">Ministry of Information</p>
+            
+            <div class="grid md:grid-cols-4 gap-6 mb-8">
+                <div class="text-center p-4 bg-gray-50 rounded-lg">
+                    <i class="fas fa-rupee-sign text-primary text-xl mb-2"></i>
+                    <div class="font-semibold">₹10,000/month</div>
+                </div>
+                <div class="text-center p-4 bg-gray-50 rounded-lg">
+                    <i class="fas fa-calendar text-primary text-xl mb-2"></i>
+                    <div class="font-semibold">3 months</div>
+                </div>
+                <div class="text-center p-4 bg-gray-50 rounded-lg">
+                    <i class="fas fa-graduation-cap text-primary text-xl mb-2"></i>
+                    <div class="font-semibold">BA/MA English</div>
+                </div>
+                <div class="text-center p-4 bg-gray-50 rounded-lg">
+                    <i class="fas fa-users text-primary text-xl mb-2"></i>
+                    <div class="font-semibold">6 positions</div>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-4">About the Internship</h2>
+                <p class="text-gray-600 mb-4">Create compelling content for government communications and public awareness campaigns.</p>
+                
+                <h3 class="text-lg font-semibold mb-3">Responsibilities:</h3>
+                <ul class="list-disc list-inside space-y-2 text-gray-600 mb-6">
+                    <li>Write content for government websites and publications</li>
+                    <li>Create press releases and public announcements</li>
+                    <li>Develop content for social media and digital platforms</li>
+                    <li>Edit and proofread government communications</li>
+                </ul>
+
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">Content Writing</span>
+                    <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">Copywriting</span>
+                    <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">Editing</span>
+                    <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">Communication</span>
+                </div>
+            </div>
+
+            <form class="space-y-6">
+                <h2 class="text-2xl font-bold">Apply Now</h2>
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <input type="text" placeholder="Full Name" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary">
+                    <input type="email" placeholder="Email" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary">
+                </div>
+
+                <div>
+                    <label class="block mb-2">Resume/CV *</label>
+                    <input type="file" accept=".pdf,.doc,.docx" class="w-full p-3 border rounded-lg">
+                </div>
+
+                <div>
+                    <label class="block mb-2">Are you available immediately?</label>
+                    <select class="w-full p-3 border rounded-lg">
+                        <option>Yes, immediately</option>
+                        <option>Within 2 weeks</option>
+                        <option>Within 1 month</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block mb-2">Writing Samples</label>
+                    <textarea rows="4" placeholder="Describe your writing experience and projects..." class="w-full p-3 border rounded-lg"></textarea>
+                </div>
+
+                <div>
+                    <label class="block mb-2">Portfolio Links</label>
+                    <input type="url" placeholder="Writing portfolio or sample links" class="w-full p-3 border rounded-lg">
+                </div>
+
+                <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-primary/90">
+                    Submit Application
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

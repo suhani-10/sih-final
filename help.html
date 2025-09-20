@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help - PM Internship</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B35',
+                        secondary: '#1a1a1a',
+                        accent: '#F0F2F6',
+                        charcoal: '#4a4e69',
+                        charcoalGray: '#36454F'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        /* Dynamic Island Styles */
+        .dynamic-island {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+        
+        .dynamic-island:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 32px 64px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+            color: #6b7280;
+            font-weight: 500;
+            font-size: 0.875rem;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #ff6b35;
+            background: rgba(255, 107, 53, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff6b35, #ffa366);
+            border-radius: 1px;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 80%;
+        }
+        
+        .nav-control {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 9999px;
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            color: #6b7280;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-control:hover {
+            background: rgba(255, 107, 53, 0.1);
+            border-color: rgba(255, 107, 53, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        .nav-item {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Dark mode adjustments */
+        .dark .nav-link {
+            color: #d1d5db;
+        }
+        
+        .dark .nav-link:hover {
+            color: #ff6b35;
+            background: rgba(255, 107, 53, 0.15);
+        }
+        
+        .dark .nav-control {
+            background: rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: #d1d5db;
+        }
+        
+        .dark .nav-control:hover {
+            background: rgba(255, 107, 53, 0.2);
+            border-color: rgba(255, 107, 53, 0.4);
+        }
+        
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .dynamic-island {
+                padding: 0.75rem 1.5rem;
+            }
+        }
+        
+        /* Fix smooth scrolling offset for dynamic island */
+        section {
+            scroll-margin-top: 120px;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script
+      async
+      crossorigin="anonymous"
+      data-clerk-publishable-key="pk_test_YWR2YW5jZWQtcGVnYXN1cy00LmNsZXJrLmFjY291bnRzLmRldiQ"
+      src="https://advanced-pegasus-4.clerk.accounts.dev/npm/@clerk/clerk-js@5/dist/clerk.browser.js"
+      type="text/javascript">
+    </script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <script>
+        function showFAQ(faqNumber) {
+            // Hide all FAQ content with swirl out animation
+            document.querySelectorAll('.faq-content').forEach((item, index) => {
+                item.classList.remove('opacity-100', 'rotate-0', 'scale-100');
+                item.classList.add('opacity-0', 'rotate-12', 'scale-75');
+            });
+            
+            // Show selected FAQ
+            const selectedFAQ = document.getElementById(`faq-${faqNumber}`);
+            
+            if (selectedFAQ) {
+                // Trigger swirl in animation after a short delay
+                setTimeout(() => {
+                    selectedFAQ.classList.remove('opacity-0', 'rotate-12', 'scale-75');
+                    selectedFAQ.classList.add('opacity-100', 'rotate-0', 'scale-100');
+                }, 300);
+            }
+            
+            // Add click feedback to mobile item
+            const clickedItem = event.target.closest('.faq-mobile-item');
+            if (clickedItem) {
+                clickedItem.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    clickedItem.style.transform = '';
+                }, 200);
+            }
+        }
+        
+        // Show first FAQ by default
+        document.addEventListener('DOMContentLoaded', function() {
+            showFAQ(1);
+        });
+    </script>
+    
+    <style>
+        @keyframes swirlIn {
+            0% {
+                opacity: 0;
+                transform: rotate(180deg) scale(0.3);
+            }
+            50% {
+                opacity: 0.7;
+                transform: rotate(90deg) scale(0.7);
+            }
+            100% {
+                opacity: 1;
+                transform: rotate(0deg) scale(1);
+            }
+        }
+        
+        .faq-content {
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+    </style>
+    <!-- Dynamic Island Header -->
+    <header class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50">
+        <nav class="dynamic-island bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border border-white/20 dark:border-gray-700/30 rounded-full px-8 py-4 shadow-2xl">
+            <div class="flex items-center space-x-8">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2 nav-item">
+                    <div class="w-8 h-8 bg-gradient-to-r from-primary to-orange-400 rounded-full flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-white text-sm"></i>
+                    </div>
+                    <span class="font-bold text-gray-800 dark:text-white hidden lg:block" data-en="PM Internship" data-hi="पीएम इंटर्नशिप">PM Internship</span>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html#home" class="nav-link" data-en="Home" data-hi="होम">Home</a>
+                    <a href="index.html#about" class="nav-link" data-en="About" data-hi="के बारे में">About</a>
+                    <a href="index.html#internships" class="nav-link" data-en="Internships" data-hi="इंटर्नशिप">Internships</a>
+                    <a href="help.html" class="nav-link" data-en="Help" data-hi="मदद">Help</a>
+                    <a href="index.html#contact" class="nav-link" data-en="Contact" data-hi="संपर्क">Contact</a>
+                    <a href="https://chatbot-sih-theta.vercel.app/" class="nav-link" data-en="Chatbot" data-hi="चैटबॉट">Chatbot</a>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex items-center space-x-3">
+                    <select id="languageToggle" class="nav-control">
+                        <option value="en">EN</option>
+                        <option value="hi">हि</option>
+                    </select>
+                    
+                    <button id="darkModeToggle" class="nav-control w-10 h-10 rounded-full flex items-center justify-center">
+                        <i class="fas fa-moon dark:hidden text-gray-600"></i>
+                        <i class="fas fa-sun hidden dark:block text-gray-300"></i>
+                    </button>
+                    
+                    <!-- Auth -->
+                    <div id="clerk-auth" class="flex items-center space-x-2">
+                        <div id="clerk-signed-out">
+                            <button id="sign-in-btn" class="bg-gradient-to-r from-primary to-orange-400 text-white px-6 py-2 rounded-full hover:shadow-lg transition-all duration-300 text-sm font-medium">
+                                Sign In
+                            </button>
+                        </div>
+                        <div id="clerk-signed-in" class="hidden flex items-center space-x-2">
+                            <div id="clerk-user-button"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Upper Section -->
+    <div class="min-h-screen relative overflow-hidden flex flex-col lg:flex-row pt-24" style="background: linear-gradient(135deg, #f5f5dc 0%, #fff5f0 50%, #ffede0 100%);">
+        <!-- Left Side - Mobile Phone -->
+        <div class="w-full lg:w-1/2 flex items-center justify-center relative py-8 lg:py-0">
+            <!-- Floating Chart -->
+            <!-- <div class="absolute top-20 right-10 bg-white rounded-lg p-4 shadow-lg animate-float z-10">
+                <div class="text-xs text-gray-600 mb-1">₹ 53.12</div>
+                <div class="text-xs text-green-500">+0.24 • 0.98%</div>
+                <div class="w-20 h-8 mt-2">
+                    <svg viewBox="0 0 80 32" class="w-full h-full">
+                        <path d="M0,20 Q20,15 40,18 T80,12" stroke="#10b981" stroke-width="2" fill="none"/>
+                    </svg>
+                </div>
+            </div> -->
+            
+            <!-- Phone -->
+            <div class="relative">
+                <div class="bg-white rounded-[2rem] lg:rounded-[3rem] p-2 lg:p-4 shadow-2xl w-72 h-[28rem] lg:w-96 lg:h-[40rem] relative animate-float">
+                    <!-- Screen -->
+                    <div class="bg-gray-50 rounded-[2.5rem] h-full p-8 relative overflow-hidden">
+                        <!-- Status Bar -->
+                        <div class="flex justify-between items-center mb-8 text-base text-gray-600">
+                            <span class="font-medium">9:41</span>
+                            <div class="flex items-center space-x-3">
+                                <div class="flex space-x-1">
+                                    <div class="w-1.5 h-1.5 bg-gray-400 rounded-full"></div>
+                                    <div class="w-1.5 h-1.5 bg-gray-400 rounded-full"></div>
+                                    <div class="w-1.5 h-1.5 bg-gray-400 rounded-full"></div>
+                                </div>
+                                <div class="w-8 h-4 bg-gray-300 rounded-sm relative">
+                                    <div class="w-6 h-2.5 bg-gray-800 rounded-sm absolute top-0.5 left-0.5"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- App Header -->
+                        <div class="mb-10">
+                            <h3 class="font-bold text-3xl text-gray-800 mb-3">Help Center</h3>
+                            <p class="text-base text-gray-500">PM Internship Support</p>
+                        </div>
+                        
+                        <!-- FAQ List -->
+                        <div class="space-y-5">
+                            <div class="faq-mobile-item bg-white rounded-2xl p-5 cursor-pointer shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-md hover:scale-105 hover:bg-primary hover:text-white" onclick="showFAQ(1)">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-medium text-lg">Application Process</span>
+                                    <i class="fas fa-chevron-right text-sm transition-transform duration-300"></i>
+                                </div>
+                            </div>
+                            <div class="faq-mobile-item bg-white rounded-2xl p-5 cursor-pointer shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-md hover:scale-105 hover:bg-primary hover:text-white" onclick="showFAQ(2)">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-medium text-lg">Eligibility Criteria</span>
+                                    <i class="fas fa-chevron-right text-sm transition-transform duration-300"></i>
+                                </div>
+                            </div>
+                            <div class="faq-mobile-item bg-white rounded-2xl p-5 cursor-pointer shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-md hover:scale-105 hover:bg-primary hover:text-white" onclick="showFAQ(3)">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-medium text-lg">Stipend Details</span>
+                                    <i class="fas fa-chevron-right text-sm transition-transform duration-300"></i>
+                                </div>
+                            </div>
+                            <div class="faq-mobile-item bg-white rounded-2xl p-5 cursor-pointer shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-md hover:scale-105 hover:bg-primary hover:text-white" onclick="showFAQ(4)">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-medium text-lg">Required Documents</span>
+                                    <i class="fas fa-chevron-right text-sm transition-transform duration-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Side - Content -->
+        <div class="w-full lg:w-1/2 flex flex-col justify-center p-6 lg:p-16 text-gray-800">
+            <h1 class="text-3xl md:text-4xl lg:text-6xl font-bold mb-4 lg:mb-6 leading-tight">
+                Get Help,<br>
+                <span class="text-primary">Achieve Success</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                Comprehensive support for your PM Internship journey. Get instant answers to your questions and guidance for success.
+            </p>
+            
+            <!-- FAQ Content Area -->
+            <div id="faq-content" class="bg-white/90 backdrop-blur-lg rounded-2xl p-8 min-h-64 transition-all duration-700 opacity-100 transform scale-100 border border-orange-200 shadow-lg">
+                <div id="faq-1" class="faq-content opacity-0 transform rotate-12 scale-75 transition-all duration-600">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Application Process</h3>
+                    <p class="text-gray-600 text-lg leading-relaxed">Learn about the step-by-step application process, from registration to final submission. Includes document requirements and timeline.</p>
+                </div>
+                <div id="faq-2" class="faq-content opacity-0 transform rotate-12 scale-75 transition-all duration-600 absolute inset-0 p-8">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Eligibility Criteria</h3>
+                    <p class="text-gray-600 text-lg leading-relaxed">Understand the age, education, and income requirements to qualify for the PM Internship Scheme.</p>
+                </div>
+                <div id="faq-3" class="faq-content opacity-0 transform rotate-12 scale-75 transition-all duration-600 absolute inset-0 p-8">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Stipend Details</h3>
+                    <p class="text-gray-600 text-lg leading-relaxed">Get complete information about monthly stipend amounts, payment schedule, and additional benefits.</p>
+                </div>
+                <div id="faq-4" class="faq-content opacity-0 transform rotate-12 scale-75 transition-all duration-600 absolute inset-0 p-8">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Required Documents</h3>
+                    <p class="text-gray-600 text-lg leading-relaxed">Complete list of documents needed for application including format requirements and submission guidelines.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decorative Elements -->
+        <div class="absolute top-10 left-10 w-20 h-20 bg-primary/20 rounded-full animate-pulse"></div>
+        <div class="absolute bottom-20 right-20 w-16 h-16 bg-orange-400/20 rounded-full animate-bounce"></div>
+        
+        <!-- Wave Pattern at Bottom -->
+        <div class="absolute bottom-0 left-0 right-0 overflow-hidden">
+            <svg class="w-full h-24" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,60 C300,120 900,0 1200,60 L1200,120 L0,120 Z" fill="url(#waveGradient)" opacity="0.8"/>
+                <path d="M0,80 C400,20 800,100 1200,40 L1200,120 L0,120 Z" fill="url(#waveGradient2)" opacity="0.6"/>
+                <defs>
+                    <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#f5f5dc;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#ff6b35;stop-opacity:0.8" />
+                        <stop offset="100%" style="stop-color:#ffede0;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="waveGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#ffede0;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#ffa366;stop-opacity:0.6" />
+                        <stop offset="100%" style="stop-color:#f5f5dc;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+    </div>
+    
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        .faq-mobile-item:hover .fa-chevron-right {
+            transform: translateX(4px);
+        }
+    </style>
+
+    <!-- Lower Section - Zigzag Cards -->
+    <div style="background: linear-gradient(135deg, #f5f5dc 0%, #fff5f0 50%, #ffede0 100%);" class="py-8 lg:py-16">
+        <div class="max-w-6xl mx-auto px-4 lg:px-8">
+            <!-- Card 1: Website Usage -->
+            <div class="flex flex-col lg:flex-row items-center mb-8 lg:mb-16">
+                <div class="w-full lg:w-1/2 lg:pr-12 mb-6 lg:mb-0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Website Usage Guide</h3>
+                    <p class="text-gray-600 mb-6">Learn how to navigate our PM Internship portal, apply for internships, track your applications, and manage your profile effectively.</p>
+                    <a href="portal-guide.html" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary/90 transition-colors inline-block">
+                        Learn More
+                    </a>
+                </div>
+                <div class="w-full lg:w-1/2">
+                    <div class="bg-white rounded-xl shadow-xl p-10 border border-orange-200 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:bg-gradient-to-br hover:from-white hover:to-orange-50 cursor-pointer">
+                        <img src="website guide.png" alt="Portal Navigation" class="w-full h-48 object-cover rounded-lg mb-6">
+                        <div class="flex items-center mb-6">
+                            <i class="fas fa-globe text-orange-500 text-3xl mr-4 transition-transform duration-300 hover:rotate-12"></i>
+                            <h4 class="font-semibold text-xl">Portal Navigation</h4>
+                        </div>
+                        <p class="text-gray-600 text-base leading-relaxed">Step-by-step guide to using our internship portal, from registration to application submission and status tracking.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: General Chatbot -->
+            <div class="flex flex-col lg:flex-row-reverse items-center mb-8 lg:mb-16">
+                <div class="w-full lg:w-1/2 lg:pl-12 mb-6 lg:mb-0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">AI Assistant Chatbot</h3>
+                    <p class="text-gray-600 mb-6">Get instant help with our intelligent chatbot that answers questions about internships, eligibility, and application processes.</p>
+                    <a href="https://chatbot-sih-theta.vercel.app/" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary/90 transition-colors inline-block">
+                        Learn More
+                    </a>
+                </div>
+                <div class="w-full lg:w-1/2">
+                    <div class="bg-white rounded-xl shadow-xl p-10 border border-orange-200 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:bg-gradient-to-br hover:from-white hover:to-orange-50 cursor-pointer">
+                        <img src="ai chatbot.png" alt="Smart Assistant" class="w-full h-48 object-cover rounded-lg mb-6">
+                        <div class="flex items-center mb-6">
+                            <i class="fas fa-robot text-orange-500 text-3xl mr-4 transition-transform duration-300 hover:rotate-12"></i>
+                            <h4 class="font-semibold text-xl">Smart Assistant</h4>
+                        </div>
+                        <p class="text-gray-600 text-base leading-relaxed">24/7 AI-powered support for all your internship queries, application guidance, and instant problem resolution.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Skill Gap Analysis -->
+            <div class="flex flex-col lg:flex-row items-center mb-8 lg:mb-16">
+                <div class="w-full lg:w-1/2 lg:pr-12 mb-6 lg:mb-0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Skill Gap Analysis</h3>
+                    <p class="text-gray-600 mb-6">Discover your strengths and areas for improvement with our AI-powered skill assessment tool tailored for internship requirements.</p>
+                    <a href="https://skill-apyo.vercel.app/" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary/90 transition-colors inline-block">
+                        Learn More
+                    </a>
+                </div>
+                <div class="w-full lg:w-1/2">
+                    <div class="bg-white rounded-xl shadow-xl p-10 border border-orange-200 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:bg-gradient-to-br hover:from-white hover:to-orange-50 cursor-pointer">
+                        <img src="skill analysis.png" alt="Skills Assessment" class="w-full h-48 object-cover rounded-lg mb-6">
+                        <div class="flex items-center mb-6">
+                            <i class="fas fa-chart-line text-orange-500 text-3xl mr-4 transition-transform duration-300 hover:rotate-12"></i>
+                            <h4 class="font-semibold text-xl">Skills Assessment</h4>
+                        </div>
+                        <p class="text-gray-600 text-base leading-relaxed">Comprehensive analysis of your current skills versus internship requirements with personalized improvement recommendations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Resume Recommendation -->
+            <div class="flex flex-col lg:flex-row-reverse items-center">
+                <div class="w-full lg:w-1/2 lg:pl-12 mb-6 lg:mb-0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Resume Optimization</h3>
+                    <p class="text-gray-600 mb-6">Get personalized resume recommendations and improvements to increase your chances of landing your dream internship.</p>
+                    <a href="https://help-page-ai-job-recommender.vercel.app/" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary/90 transition-colors inline-block">
+                        Learn More
+                    </a>
+                </div>
+                <div class="w-full lg:w-1/2">
+                    <div class="bg-white rounded-xl shadow-xl p-10 border border-orange-200 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:bg-gradient-to-br hover:from-white hover:to-orange-50 cursor-pointer">
+                        <img src="" alt="Smart Resume Builder" class="w-full h-48 object-cover rounded-lg mb-6">
+                        <div class="flex items-center mb-6">
+                            <i class="fas fa-file-alt text-orange-500 text-3xl mr-4 transition-transform duration-300 hover:rotate-12"></i>
+                            <h4 class="font-semibold text-xl">Smart Resume Builder</h4>
+                        </div>
+                        <p class="text-gray-600 text-base leading-relaxed">AI-driven resume analysis and optimization with industry-specific suggestions to make your application stand out.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            html.classList.add('dark');
+        }
+        
+        darkModeToggle?.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            const theme = html.classList.contains('dark') ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+        });
+        
+        // Language Toggle
+        const languageToggle = document.getElementById('languageToggle');
+        const currentLang = localStorage.getItem('language') || 'en';
+        
+        if (languageToggle) {
+            languageToggle.value = currentLang;
+            updateLanguage(currentLang);
+            
+            languageToggle.addEventListener('change', (e) => {
+                const selectedLang = e.target.value;
+                localStorage.setItem('language', selectedLang);
+                updateLanguage(selectedLang);
+            });
+        }
+        
+        function updateLanguage(lang) {
+            const elements = document.querySelectorAll('[data-en][data-hi]');
+            elements.forEach(element => {
+                if (lang === 'hi' && element.dataset.hi) {
+                    element.textContent = element.dataset.hi;
+                } else if (element.dataset.en) {
+                    element.textContent = element.dataset.en;
+                }
+            });
+        }
+        
+        // Clerk Authentication
+        window.addEventListener('load', async () => {
+            if (window.Clerk) {
+                try {
+                    await window.Clerk.load();
+                    
+                    const signInBtn = document.getElementById('sign-in-btn');
+                    const signedOutDiv = document.getElementById('clerk-signed-out');
+                    const signedInDiv = document.getElementById('clerk-signed-in');
+                    const userButtonDiv = document.getElementById('clerk-user-button');
+                    
+                    if (window.Clerk.user) {
+                        // User is signed in
+                        signedOutDiv?.classList.add('hidden');
+                        signedInDiv?.classList.remove('hidden');
+                        
+                        if (userButtonDiv) {
+                            window.Clerk.mountUserButton(userButtonDiv, {
+                                appearance: {
+                                    elements: {
+                                        userButtonAvatarBox: 'w-8 h-8',
+                                        userButtonPopoverCard: 'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700'
+                                    }
+                                }
+                            });
+                        }
+                    } else {
+                        // User is signed out
+                        signedOutDiv?.classList.remove('hidden');
+                        signedInDiv?.classList.add('hidden');
+                    }
+                    
+                    signInBtn?.addEventListener('click', () => {
+                        window.Clerk.openSignIn();
+                    });
+                    
+                } catch (error) {
+                    console.error('Clerk initialization error:', error);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
